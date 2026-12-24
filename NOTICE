@@ -1,0 +1,6 @@
+Third-party components, each under its own license:
+
+- Three.js r188 (game/vendor/three.js) - MIT, Copyright 2010-2026 Three.js
+  Authors (mrdoob/three.js). The license notice is preserved in the file.
+- vendor/makefun-game.ts - the make.fun bounty kit's dossier library, copied
+  unchanged from the kit; it is not part of the game.
