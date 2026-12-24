@@ -1,6 +1,8 @@
 ![make.fun competition](https://make.fun/badge/best-open-world-game-20261224-0000.svg)
 ![live rank](https://make.fun/badge/best-open-world-game-20261224-0000/465212a863/rainy-jiangnan-courier-entry/rank.svg)
-![entrant](https://make.fun/badge/best-open-world-game-20261224-0000/465212a863.svg)
+![live reward](https://make.fun/badge/best-open-world-game-20261224-0000/465212a863/rainy-jiangnan-courier-entry/reward.svg)
+
+Entered in the make.fun bounty: [Make the best open world game](https://make.fun/bounty/best-open-world-game-20261224-0000)
 
 # Rainy Jiangnan Courier
 
