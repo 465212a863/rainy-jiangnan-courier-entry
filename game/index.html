@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>雨夜江南信差 · Rainy Jiangnan Courier</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0b1620;font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#f3e9d2}
+  #game{position:fixed;inset:0}
+  canvas{display:block}
+  .panel{position:fixed;z-index:10;background:rgba(10,22,32,.72);border:1px solid rgba(255,190,90,.45);border-radius:14px;backdrop-filter:blur(6px);box-shadow:0 6px 24px rgba(0,0,0,.45)}
+  #hud{top:12px;left:12px;padding:10px 14px;min-width:210px}
+  #hud .title{font-size:18px;font-weight:700;letter-spacing:2px;color:#ffd98a}
+  #hud .row{display:flex;gap:16px;margin-top:6px;font-size:15px}
+  #hud b{color:#ffb84d;font-size:17px}
+  #quest{top:12px;left:50%;transform:translateX(-50%);padding:9px 20px;font-size:16px;text-align:center;white-space:nowrap}
+  #quest b{color:#ffd98a}
+  #minimap{position:fixed;top:12px;right:12px;z-index:10;border:1px solid rgba(255,190,90,.45);border-radius:12px;background:rgba(10,22,32,.72)}
+  #toast{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);z-index:11;font-size:22px;font-weight:700;color:#ffd98a;text-shadow:0 2px 10px #000;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center}
+  .overlay{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(8,20,30,.35),rgba(4,10,16,.88));text-align:center;padding:20px}
+  .overlay h1{font-size:clamp(34px,7vw,58px);letter-spacing:6px;color:#ffd98a;text-shadow:0 0 30px rgba(255,150,40,.55),0 4px 14px #000}
+  .overlay .sub{margin-top:8px;font-size:clamp(14px,2.6vw,18px);color:#cfe3ea;letter-spacing:3px}
+  .overlay .desc{margin-top:20px;max-width:560px;line-height:1.9;font-size:15px;color:#e8dcc0}
+  .overlay .desc b{color:#ffb84d}
+  .btn{margin-top:28px;padding:14px 52px;font-size:20px;font-weight:700;letter-spacing:4px;color:#2a1a05;background:linear-gradient(180deg,#ffd98a,#f0a63c);border:none;border-radius:999px;cursor:pointer;box-shadow:0 6px 24px rgba(240,166,60,.45)}
+  .btn:active{transform:scale(.96)}
+  #endScreen{display:none}
+  #endStats{margin-top:16px;font-size:18px;line-height:2}
+  #endStats b{color:#ffb84d;font-size:24px}
+  #joy{position:fixed;left:22px;bottom:26px;width:118px;height:118px;border-radius:50%;z-index:12;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,217,138,.5);display:none;touch-action:none}
+  #joyKnob{position:absolute;left:50%;top:50%;width:50px;height:50px;border-radius:50%;background:rgba(255,190,90,.75);transform:translate(-50%,-50%)}
+  #runBtn{position:fixed;right:26px;bottom:38px;width:76px;height:76px;border-radius:50%;z-index:12;background:rgba(240,166,60,.35);border:1.5px solid rgba(255,217,138,.65);color:#ffd98a;font-size:16px;font-weight:700;display:none;touch-action:none}
+  @media (pointer:coarse){#joy,#runBtn{display:block}#hud{min-width:0;padding:8px 10px}#hud .title{font-size:15px}#quest{font-size:13px;top:96px}#minimap{width:96px;height:96px}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+
+<div id="hud" class="panel">
+  <div class="title">🏮 雨夜江南信差</div>
+  <div class="row"><span>⏱ <b id="time">180</b>秒</span><span>✉️ <b id="letters">0/5</b></span><span>⭐ <b id="score">0</b></span></div>
+</div>
+<div id="quest" class="panel">任务：把信送到 <b id="questName">—</b> <span id="questDist"></span></div>
+<canvas id="minimap" width="132" height="132"></canvas>
+<div id="toast"></div>
+<div id="joy"><div id="joyKnob"></div></div>
+<button id="runBtn">疾跑</button>
+
+<div id="startScreen" class="overlay">
+  <h1>雨夜江南信差</h1>
+  <div class="sub">RAINY JIANGNAN COURIER</div>
+  <div class="desc">雨夜水乡，灯笼初上。你是镇上的信差，<b>180 秒</b>内把 <b>5 封信</b>送到发光标记处：茶馆、书院、药铺、酒肆、渡口。<br>
+  路上拾取金色<b>印章</b>加分，送达越快奖励越高。河道只能从<b>石桥</b>过，别想游过去！<br>
+  操作：<b>WASD / 方向键</b>移动，<b>Shift</b>疾跑；手机用左下摇杆+疾跑键。</div>
+  <button class="btn" id="startBtn">开始送信</button>
+</div>
+
+<div id="endScreen" class="overlay">
+  <h1 id="endTitle">送信完成</h1>
+  <div class="sub" id="endSub">雨停了，灯还亮着</div>
+  <div id="endStats"></div>
+  <button class="btn" id="restartBtn">再送一趟</button>
+</div>
+
+<script src="vendor/three.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
