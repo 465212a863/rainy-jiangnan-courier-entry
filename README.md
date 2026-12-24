@@ -1,3 +1,7 @@
+![make.fun competition](https://make.fun/badge/best-open-world-game-20261224-0000.svg)
+![live rank](https://make.fun/badge/best-open-world-game-20261224-0000/465212a863/rainy-jiangnan-courier-entry/rank.svg)
+![entrant](https://make.fun/badge/best-open-world-game-20261224-0000/465212a863.svg)
+
 # Rainy Jiangnan Courier
 
 A tiny open-world delivery game set in a rain-soaked Jiangnan water town at
