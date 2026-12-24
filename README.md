@@ -63,7 +63,7 @@ game/src/tasks.js        delivery route, marker, seal codex, scoring, minimap
 game/src/weather.js      weather cycle, fog/sky easing, lightning + thunder
 game/src/main.js         entry point: renderer, input, state machine, HUD,
                          speech panel, menu orbit + follow camera
-game/vendor/three.js     Three.js r188 (MIT), vendored local copy — the only
+game/vendor/three.min.js     Three.js r188 (MIT), vendored local copy — the only
                          library; no CDN, no network at runtime
 screenshots/             4 real renders of the game running in headless
                          Chromium (1280×800 JPEG, each ≤256 KiB)
@@ -87,7 +87,7 @@ a screenshot is over the byte cap. Run twice, the output is byte-identical.
 Note on structure: an earlier single-file build inlined Three.js into
 `index.html` (2.2 MB). The kit caps `game/index.html` at 1 MiB and counts
 files under a `vendor/` directory as vendored (listed, not quoted, in the
-dossier text), so the library now lives at `game/vendor/three.js` and the
+dossier text), so the library now lives at `game/vendor/three.min.js` and the
 original game code split across `game/src/*.js` modules, loaded as classic scripts — which
 also keeps the game playable straight from `file://`.
 
