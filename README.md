@@ -27,20 +27,36 @@ black-awning boats drifting past, willows, distant mountains and a full moon,
   Deliver all five for a remaining-time bonus and a Gold / Silver / Bronze
   courier rank.
 - A live minimap shows you, the pulsing target, seals, houses, the river and
-  the bridge. The HUD tracks time, letters delivered, score and the current
-  quest with its distance in metres.
-- Sound effects are synthesized live with WebAudio (delivery chime, pickup
-  ping, final-10-seconds countdown). No audio files.
+  the bridge. The HUD tracks time, letters delivered, score, the current
+  quest with its distance in metres, and the weather.
+- **Living weather:** drizzle, rain, downpour and clearing cycle through the
+  run, easing fog, sky colour and rain density; downpours gutter the
+  lanterns and roll thunder with lightning flicker.
+- **People talk:** each recipient thanks you by name in a speech panel, and
+  the nine townsfolk offer small talk (and route hints) when you pass close.
+- **Seal codex:** the 12 golden seals are named for town landmarks
+  (石桥印， 书院印， …); pickups fill a codex listed on the end screen.
+- Sound effects are synthesized live with WebAudio (delivery arpeggio,
+  codex ping that climbs with the count, chatter blip, thunder roll,
+  final-10-seconds countdown). No audio files.
 
 ## Repository layout
 
 ```
 main.ts                  Node 22 hand-in program (standard library only)
 vendor/makefun-game.ts   make.fun kit dossier library, copied unchanged
-game/index.html          the page: HUD, quest panel, minimap, overlays
-game/src/main.js         all original game code (~24 KB): world building,
-                         player/NPCs/boats, collision, quest logic, minimap,
-                         WebAudio sound, menu orbit + follow camera
+game/index.html          the page: HUD, quest panel, minimap, speech panel
+game/src/config.js       data tables: stops + recipients, named seals,
+                         townsfolk lines, weather phases, scoring
+game/src/audio.js        WebAudio sound bank (chimes, thunder, blips)
+game/src/world.js        the town: canal, bridge, gabled houses, lanterns,
+                         willows, boats, rain field, colliders
+game/src/people.js       courier movement/collision/walk cycle, townsfolk
+                         patrol + greeting range checks
+game/src/tasks.js        delivery route, marker, seal codex, scoring, minimap
+game/src/weather.js      weather cycle, fog/sky easing, lightning + thunder
+game/src/main.js         entry point: renderer, input, state machine, HUD,
+                         speech panel, menu orbit + follow camera
 game/vendor/three.js     Three.js r188 (MIT), vendored local copy — the only
                          library; no CDN, no network at runtime
 screenshots/             4 real renders of the game running in headless
@@ -66,7 +82,7 @@ Note on structure: an earlier single-file build inlined Three.js into
 `index.html` (2.2 MB). The kit caps `game/index.html` at 1 MiB and counts
 files under a `vendor/` directory as vendored (listed, not quoted, in the
 dossier text), so the library now lives at `game/vendor/three.js` and the
-original game code at `game/src/main.js`, loaded as classic scripts — which
+original game code split across `game/src/*.js` modules, loaded as classic scripts — which
 also keeps the game playable straight from `file://`.
 
 ## Screenshots

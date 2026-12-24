@@ -17,6 +17,8 @@
   #quest{top:12px;left:50%;transform:translateX(-50%);padding:9px 20px;font-size:16px;text-align:center;white-space:nowrap}
   #quest b{color:#ffd98a}
   #minimap{position:fixed;top:12px;right:12px;z-index:10;border:1px solid rgba(255,190,90,.45);border-radius:12px;background:rgba(10,22,32,.72)}
+  #speech{position:fixed;left:50%;bottom:13%;transform:translateX(-50%);z-index:11;max-width:min(88vw,520px);padding:10px 18px;font-size:16px;line-height:1.6;color:#f3e9d2;background:rgba(10,22,32,.82);border:1px solid rgba(255,190,90,.5);border-radius:14px;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center}
+  #speech b{color:#ffd98a}
   #toast{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);z-index:11;font-size:22px;font-weight:700;color:#ffd98a;text-shadow:0 2px 10px #000;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center}
   .overlay{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(8,20,30,.35),rgba(4,10,16,.88));text-align:center;padding:20px}
   .overlay h1{font-size:clamp(34px,7vw,58px);letter-spacing:6px;color:#ffd98a;text-shadow:0 0 30px rgba(255,150,40,.55),0 4px 14px #000}
@@ -39,11 +41,12 @@
 
 <div id="hud" class="panel">
   <div class="title">🏮 雨夜江南信差</div>
-  <div class="row"><span>⏱ <b id="time">180</b>秒</span><span>✉️ <b id="letters">0/5</b></span><span>⭐ <b id="score">0</b></span></div>
+  <div class="row"><span>⏱ <b id="time">180</b>秒</span><span>✉️ <b id="letters">0/5</b></span><span>⭐ <b id="score">0</b></span><span id="weather">🌧 雨</span></div>
 </div>
 <div id="quest" class="panel">任务：把信送到 <b id="questName">—</b> <span id="questDist"></span></div>
 <canvas id="minimap" width="132" height="132"></canvas>
 <div id="toast"></div>
+<div id="speech"></div>
 <div id="joy"><div id="joyKnob"></div></div>
 <button id="runBtn">疾跑</button>
 
@@ -51,7 +54,7 @@
   <h1>雨夜江南信差</h1>
   <div class="sub">RAINY JIANGNAN COURIER</div>
   <div class="desc">雨夜水乡，灯笼初上。你是镇上的信差，<b>180 秒</b>内把 <b>5 封信</b>送到发光标记处：茶馆、书院、药铺、酒肆、渡口。<br>
-  路上拾取金色<b>印章</b>加分，送达越快奖励越高。河道只能从<b>石桥</b>过，别想游过去！<br>
+  路上拾取金色<b>印章</b>集齐图鉴，靠近路人还能听句闲话。天气会变，暴雨时雷声滚滚；河道只能从<b>石桥</b>过，别想游过去！<br>
   操作：<b>WASD / 方向键</b>移动，<b>Shift</b>疾跑；手机用左下摇杆+疾跑键。</div>
   <button class="btn" id="startBtn">开始送信</button>
 </div>
@@ -64,6 +67,12 @@
 </div>
 
 <script src="vendor/three.js"></script>
+<script src="src/config.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/world.js"></script>
+<script src="src/people.js"></script>
+<script src="src/tasks.js"></script>
+<script src="src/weather.js"></script>
 <script src="src/main.js"></script>
 </body>
 </html>

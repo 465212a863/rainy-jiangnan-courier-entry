@@ -76,3 +76,18 @@ final public repository after the bounty opens and submit the entry.
   08:00 Asia/Shanghai), push this package, and submit on make.fun before the
   first judging round (2026-12-25 02:00 Asia/Shanghai). Prize payout is USDC
   to a Solana wallet, claimed by the owner if placed.
+
+## Post-opening improvement session (2026-12-24, after 08:00 CST)
+
+After the bounty opened, the game source was substantively reworked in a
+new agent session: the single `main.js` was split into single-purpose
+modules (config / audio / world / people / tasks / weather / main) and
+three systems were added — a cycling weather system with thunder and
+lightning, named recipients and townsfolk dialogue in a speech panel,
+and a named 12-seal collection codex. The roof builder was rewritten
+from triangular prisms to true gabled tile roofs, and the follow camera
+was raised so the north street stays readable. Screenshots were
+re-captured from real headless-Chromium renders after the rework
+(menu orbit, bridge sprint with a codex pickup toast, first delivery
+with the recipient's speech line, north street), with delivery and
+pickups triggered by the live game rules.
